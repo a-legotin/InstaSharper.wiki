@@ -1,19 +1,19 @@
 ## InstaSharper roadmap
-### 1.2.0 [Stable]
+### 1.2.1 [Stable]
   * Login
-  * Get user timeline feed
-  * Get user media by username
-  * Get media by its id
-  * Get user by its user name
-
-### 1.2.1 [Under development]
   * Logout
-  * Get current user
-  * Get tag feed
-  * Get current logged in user media
+  * Get user timeline feed
+  * Get all user media by username
+  * Get media by its id
+  * Get user info by its user name
+  * Get current user info
+  * Get tag feed by tag value
+  * Get current user media
+  * Get user followers list
+  * Get current user followers list 
 
-### 1.2.*
-* Get users autocomplete
+### 1.2.2 [Under development]
+* Get user list autocomplete
 * Register new user
 * Get megaphone log
 * Get direct mailbox
