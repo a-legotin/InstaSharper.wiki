@@ -1,5 +1,6 @@
 ## InstaSharper roadmap
-### 1.2.1 [Stable]
+#### [Releases](https://github.com/a-legotin/InstaSharper/releases)
+### [1.2.1](https://github.com/a-legotin/InstaSharper/releases/tag/1.2.1)
   * Login
   * Logout
   * Get user timeline feed
@@ -12,27 +13,43 @@
   * Get user followers list
   * Get current user followers list 
 
-### 1.2.2 [Under development]
-* Get user list autocomplete
-* Register new user
-* Get megaphone log
-* Get direct mailbox
-* Explore feed
-* Upload photo
-* Upload video
-* Upload story
-* Get full account backup
-* Follow user
-* Unfollow user
-* Like media
-* Unlike media
-* Send direct message
-* Edit media
-* Delete media
-* Send comment
-* Edit comment
-* Delete comment
-* Share media
-* Get followers list
-* Get followings list
-* Change password
+### [1.2.2](https://github.com/a-legotin/InstaSharper/releases/tag/1.2.2)
+ * Get direct mailbox
+ * Get recent recipients
+ * Get ranked recipients
+ * Get inbox thread
+ * Get recent activity
+ * Get recent following activity
+
+## [1.2.3](https://github.com/a-legotin/InstaSharper/releases/tag/1.2.3)
+ * Like media
+ * Unlike media
+
+## [1.2.4 [Stable]](https://github.com/a-legotin/InstaSharper/releases/tag/v1.2.4)
+
+ * Follow user
+ * Unfollow user
+ * Set account private
+ * Set account public
+ * Send comment
+ * Delete comment
+ * Upload photo
+
+## [1.2.5 [Under development]](https://github.com/a-legotin/InstaSharper/tree/develop)
+
+ * Get followings list
+ * Delete media (photo/video)
+ * Upload story (photo)
+ * Change password
+
+## Near future
+
+ * Get user list autocomplete
+ * Register new user
+ * Get megaphone log
+ * Explore feed
+ * Upload video
+ * Get full account backup
+ * Send direct message
+ * Edit media
+ * Share media
