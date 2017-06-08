@@ -1,8 +1,8 @@
 # Frequently Asked Question
 
 - [Checkpoint required](#checkpoint-required)
-- [User must be authenticated exception](#user must be authenticated)
-- [I got sentry block! What can I do to unblock account](# how to unblock account from sentry block)
+- [User must be authenticated exception](#user-must-be-authenticated)
+- [I got sentry block! What can I do to unblock account](#how-to-unblock-account-from-sentry-block)
 
 ### checkpoint required
 
