@@ -1,7 +1,8 @@
-#Frequently Asked Question
+# Frequently Asked Question
 
 - [Checkpoint required](#checkpoint-required)
 - [User must be authenticated exception](#user must be authenticated)
+- I got sentry block! What can I do to unblock account](# how to unblock account from sentry block)
 
 ### checkpoint required
 
@@ -33,3 +34,10 @@ If you get "user must be authenticated" exception - perform Login() action so th
 I found this approach suitable for projects like this one. Please check ask google for such info first: 
 - [Stackoverflow #1](http://stackoverflow.com/questions/4909567/return-type-iresultt)
 - [Stackoverflow #2](http://stackoverflow.com/questions/20187319/why-this-in-code-iresulth)
+
+### how to unblock account from sentry block
+
+1) Go to Instagram Web site account settings
+2) Block you account temporarily
+3) Wait couple hours
+4) Login from your Instagram mobile application and you good to go now with this API
