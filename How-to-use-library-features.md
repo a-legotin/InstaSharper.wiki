@@ -29,6 +29,7 @@ Where MyProxy - some implementation of IWebProxy, WebProxy, for example.
  var apiInstance = new InstaApiBuilder()
                 .SetRequestDelay(TimeSpan.FromSeconds(10))
                 .Build();
+```
 
 #### How can I do like media?
 ```c#
