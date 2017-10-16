@@ -21,14 +21,14 @@ var apiInstance = new InstaApiBuilder()
  var apiInstance = new InstaApiBuilder()
                 .UseHttpClientHandler(httpHndler)
                 .Build();
+```
+Where MyProxy - some implementation of IWebProxy, WebProxy, for example.
 
 #### How to set delay between requests (10 seconds in example)?
 ```c#
  var apiInstance = new InstaApiBuilder()
                 .SetRequestDelay(TimeSpan.FromSeconds(10))
                 .Build();
-```
-Where MyProxy - some implementation of IWebProxy, WebProxy, for example.
 
 #### How can I do like media?
 ```c#
