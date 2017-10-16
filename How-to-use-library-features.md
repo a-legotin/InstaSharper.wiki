@@ -21,6 +21,12 @@ var apiInstance = new InstaApiBuilder()
  var apiInstance = new InstaApiBuilder()
                 .UseHttpClientHandler(httpHndler)
                 .Build();
+
+#### How to set delay between requests (10 seconds in example)?
+```c#
+ var apiInstance = new InstaApiBuilder()
+                .SetRequestDelay(TimeSpan.FromSeconds(10))
+                .Build();
 ```
 Where MyProxy - some implementation of IWebProxy, WebProxy, for example.
 
@@ -50,4 +56,9 @@ var anotherResult = await apiInstance.UploadStoryPhotoAsync(mediaImage, caption)
 ```c#
  apiInstance.GetUserFollowersAsync(username, maxPagesToLoad);
  apiInstance.FollowUserAsync(userId);
+```
+
+#### How to get friendship status?
+```c#
+ apiInstance.GetFriendshipStatusAsync(userPk);
 ```
