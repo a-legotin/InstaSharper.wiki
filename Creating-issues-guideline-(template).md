@@ -10,3 +10,5 @@ Describe actual behavior.
 ## Details
 1. If you reporting issue attach stacktrace or at least log from api. [How to use logger to get logs](https://github.com/a-legotin/InstaSharper/blob/develop/InstaSharper.Examples/Program.cs).
 1. Attach sample project.
+
+[Good Example of issue](https://github.com/a-legotin/InstaSharper/issues/81)
