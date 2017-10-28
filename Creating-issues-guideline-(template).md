@@ -8,5 +8,5 @@ Describe what do you expect from library.
 Describe actual behavior.
 
 ## Details
-1. If you reporting issue attach stacktrace or at least log from api. How to get logs.
+1. If you reporting issue attach stacktrace or at least log from api. [How to use logger to get logs](https://github.com/a-legotin/InstaSharper/blob/develop/InstaSharper.Examples/Program.cs).
 1. Attach sample project.
