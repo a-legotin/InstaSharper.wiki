@@ -13,4 +13,4 @@ Describe actual behavior.
 1. Version of library.
 2. Provide state of [Info](https://github.com/a-legotin/InstaSharper/blob/develop/InstaSharper/Classes/ResultInfo.cs) property when you got [IResult response](https://github.com/a-legotin/InstaSharper/blob/develop/InstaSharper/Classes/Result.cs).
 
-[Good Example of issue](https://github.com/a-legotin/InstaSharper/issues/81)
+Good Example of issue [1](https://github.com/a-legotin/InstaSharper/issues/93), [2](https://github.com/a-legotin/InstaSharper/issues/94), [3](https://github.com/a-legotin/InstaSharper/issues/81)
