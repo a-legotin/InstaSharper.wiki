@@ -3,6 +3,7 @@
 - [Checkpoint required](#checkpoint-required)
 - [User must be authenticated exception](#user-must-be-authenticated)
 - [I got sentry block! What can I do to unblock account](#how-to-unblock-account-from-sentry-block)
+- [How can I debug?](#how-to-unblock-account-from-sentry-block)
 
 ### checkpoint required
 
@@ -41,3 +42,11 @@ I found this approach suitable for projects like this one. Please check ask goog
 2) Block you account temporarily
 3) Wait couple hours
 4) Login from your Instagram mobile application and you good to go now with this API
+
+#how to debug
+
+1) [click](https://msdn.microsoft.com/en-us/library/y740d9d3.aspx)
+2) Investigate debug mesage reported by library:
+![](https://i.imgur.com/beCV0cw.png)
+3) Setup proper instance and investigate collected logs:
+![](https://i.imgur.com/1psB5sH.png)
