@@ -63,3 +63,41 @@ var anotherResult = await apiInstance.UploadStoryPhotoAsync(mediaImage, caption)
 ```c#
  apiInstance.GetFriendshipStatusAsync(userPk);
 ```
+
+#### How to get location, its feed?
+```c#
+ // search for related locations near location with latitude = 55.753923, logitude = 37.620940
+ // additionaly you can specify search query or just empty string
+ var result = await apiInstance.SearchLocation(55.753923, 37.620940, "square");
+ Console.WriteLine($"Found {result.Value.Count} locations");
+ var locationFeed = await apiInstance.GetLocationFeed(long.Parse(firstLocation.ExternalId), PaginationParameters.MaxPagesToLoad(5));
+```
+
+#### How to work with collections?
+```c#
+// get all collections of current user
+var collections = await apiInstance.GetCollectionsAsync();
+// get specific collection by id
+var collectionId = 1234567890;
+var collection = await apiInstance.GetCollectionAsync(collectionId);
+// create collection
+var createResult = await apiInstance.CreateCollectionAsync("My collection");
+// add items to collection
+var mediaItems = new[] { "2658893121999767931" };
+var addResult = await apiInstance.AddItemsToCollectionAsync(collectionId, mediaItems);
+```
+
+#### How to use pagination?
+To be able to skip some of the pages and limit results there is class [PaginationParameters](https://github.com/a-legotin/InstaSharper/blob/develop/InstaSharper/Classes/PaginationParameters.cs), you should use it with every method which can return paginated data. [NextId](https://github.com/a-legotin/InstaSharper/blob/develop/InstaSharper/Classes/Models/InstaBaseList.cs) property you can find in most lists.
+For more info please check [Basic Demo Sample](https://github.com/a-legotin/InstaSharper/blob/develop/InstaSharper.Examples/Samples/Basics.cs)
+```c#
+// load everything
+PaginationParameters.Empty
+// load 5 pages at max starting from the very beginning
+PaginationParameters.MaxPagesToLoad(5)
+// load 10 pages at max starting from id
+PaginationParameters.MaxPagesToLoad(10).StartFromId("AQAC8w90POWyM7zMjHWmO9vsZNL_TuLp6FR506_C_y3fUAjlCclrIDI2RdSGvur5UjLrq4Cq7NJN8QUhHG-vpbT6pCLB5X9crDxBOHUEuNJ4fA")
+// access next id property 
+var followers = await apiInstance.GetUserFollowersAsync("username", PaginationParameters.MaxPagesToLoad(5)));
+Console.WriteLine($"Next id will be: '{followers.Value.NextId}'");
+```
