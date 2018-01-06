@@ -4,6 +4,7 @@
 - [User must be authenticated exception](#user-must-be-authenticated)
 - [I got sentry block! What can I do to unblock account](#how-to-unblock-account-from-sentry-block)
 - [How can I debug?](#how-to-debug)
+- [I have no idea how to get into this project?](#where-to-find-samples)
 
 ### checkpoint required
 
@@ -50,3 +51,7 @@ I found this approach suitable for projects like this one. Please check ask goog
 ![](https://i.imgur.com/beCV0cw.png)
 3) Setup proper instance and investigate collected logs:
 ![](https://i.imgur.com/1psB5sH.png)
+
+### where to find samples
+
+This project includes [Demo samples](https://github.com/a-legotin/InstaSharper/tree/develop/InstaSharper.Examples), [Tests project](https://github.com/a-legotin/InstaSharper/tree/develop/InstaSharper.Tests/Endpoints) and [Wiki page](https://github.com/a-legotin/InstaSharper/wiki/How-to-use-library-features) - most used cases are covered.
