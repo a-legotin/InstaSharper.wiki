@@ -5,6 +5,7 @@
 - [I got sentry block! What can I do to unblock account](#how-to-unblock-account-from-sentry-block)
 - [How can I debug?](#how-to-debug)
 - [I have no idea how to get into this project?](#where-to-find-samples)
+- [Where I can get latest version of library?](#versions-of-that-library)
 
 ### checkpoint required
 
@@ -55,3 +56,7 @@ I found this approach suitable for projects like this one. Please check ask goog
 ### where to find samples
 
 This project includes [Demo samples](https://github.com/a-legotin/InstaSharper/tree/develop/InstaSharper.Examples), [Tests project](https://github.com/a-legotin/InstaSharper/tree/develop/InstaSharper.Tests/Endpoints) and [Wiki page](https://github.com/a-legotin/InstaSharper/wiki/How-to-use-library-features) - most used cases are covered.
+
+### versions-of-that-library
+
+Most stable version available at [nuget](https://www.nuget.org/packages/InstaSharper/), latest DEV version (always latest build) at [myget](https://www.myget.org/feed/instasharper-develop/package/nuget/InstaSharper)
