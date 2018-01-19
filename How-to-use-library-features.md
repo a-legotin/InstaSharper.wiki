@@ -101,3 +101,12 @@ PaginationParameters.MaxPagesToLoad(10).StartFromId("AQAC8w90POWyM7zMjHWmO9vsZNL
 var followers = await apiInstance.GetUserFollowersAsync("username", PaginationParameters.MaxPagesToLoad(5)));
 Console.WriteLine($"Next id will be: '{followers.Value.NextId}'");
 ```
+
+#### How to get followers/following/media count fir the user?
+
+```c#
+
+//from that var you can get all the info about user by user PK
+var userinfo = await _instaApi.GetUserInfoByIdAsync(user.Pk);
+
+```
