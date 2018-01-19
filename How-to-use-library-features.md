@@ -1,7 +1,7 @@
 ## Installation
 #### Add sources to project
 #### Reference dll
-#### Reference from nuget
+#### Reference from [nuget](https://www.nuget.org/packages/InstaSharper/) or DEV version (always latest build) from [myget](https://www.myget.org/feed/instasharper-develop/package/nuget/InstaSharper)
 
 ## Constructor
 #### Create API instance, can be used as singletone in your application
