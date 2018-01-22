@@ -136,7 +136,7 @@ while (needRetry)
 	var newFollowers = await _instaApi.GetUserFollowersAsync(user.Value.UserName, PaginationParameters.MaxPagesToLoad(int.MaxValue).StartFromId(nextId));
 	needRetry = !newFollowers.Succeeded;
 	delay = TimeSpan.FromSeconds(10);
-	if (result.Info.ResponseType == ResponseType.RequestsLimit)
+	if (newFollowers.Info.ResponseType == ResponseType.RequestsLimit)
 		delay = TimeSpan.FromMinutes(5);
         if (newFollowers.Value != null)
         {
