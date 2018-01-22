@@ -9,8 +9,15 @@
 
 ### checkpoint required
 
-If you get `checkpoint_required` - login to your account using your mobile device or Web site and fix it by yourself.
-At the moment these is no possibility to do it using this API.
+If you get `checkpoint_required` - means this IG services detected unusual activity from your account and don't trust
+that you are Owner of account. You need to prove that.
+Try to do:
+1. Login to IG website and pass checkpoint.
+2. Login on your mobile device using official app.
+
+You must use the same IP address as you used to pass checkpoint.
+**Possibility to pass checkpoint automatically, using this library, will not be implemented.**
+
 
 ### user must be authenticated
 
