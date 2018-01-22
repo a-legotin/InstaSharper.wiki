@@ -138,7 +138,11 @@ while (needRetry)
 	delay = TimeSpan.FromSeconds(10);
 	if (result.Info.ResponseType == ResponseType.RequestsLimit)
 		delay = TimeSpan.FromMinutes(5);
-	followers.AddRange(newFollowers.Value);
-        if(!string.IsNullOrEmpty(newFollowers.Value?.NextId))
-                nextId = newFollowers.Value?.NextId;}
+        if (newFollowers.Value != null)
+        {
+           followers.AddRange(newFollowers.Value);
+           if (!string.IsNullOrEmpty(newFollowers.Value.NextId))
+                nextId = newFollowers.Value.NextId;
+        }
+}
 ```
