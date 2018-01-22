@@ -110,3 +110,36 @@ Console.WriteLine($"Next id will be: '{followers.Value.NextId}'");
 var userinfo = await _instaApi.GetUserInfoByIdAsync(user.Pk);
 
 ```
+
+#### Unable to load complete list of followers/media/comments?
+
+Sometimes IG services dropping connections and limit our requests when loading too many reconrds. 
+There is no direct solutions for that, but you can workaround it by using following code. Play around it and find most suitable solution.
+
+```c#
+
+var followers = new InstaUserShortList();
+var result = await _instaApi.GetUserFollowersAsync(user.Value.UserName, PaginationParameters.Empty);
+bool needRetry = !result.Succeeded;
+followers.AddRange(result.Value);
+var nextId = result.Value.NextId;
+var delay = TimeSpan.FromSeconds(10);
+if (result.Info.ResponseType == ResponseType.RequestsLimit)
+{
+	delay = TimeSpan.FromMinutes(5);
+}
+
+while (needRetry)
+{
+	Console.WriteLine($"Not able to load full list of followers, retry in {delay.TotalSeconds} seconds");
+	await Task.Delay(delay);
+	var newFollowers = await _instaApi.GetUserFollowersAsync(user.Value.UserName, PaginationParameters.MaxPagesToLoad(int.MaxValue).StartFromId(nextId));
+	needRetry = !newFollowers.Succeeded;
+	delay = TimeSpan.FromSeconds(10);
+	if (result.Info.ResponseType == ResponseType.RequestsLimit)
+		delay = TimeSpan.FromMinutes(5);
+	followers.AddRange(newFollowers.Value);
+	if(newFollowers.Succeeded)
+		nextId = newFollowers.Value.NextId;
+}
+```
