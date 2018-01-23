@@ -145,8 +145,11 @@ while (needRetry)
                 nextId = newFollowers.Value.NextId;
         }
 }
+```
 
-// similar recursive approaching of media list
+similar recursive approaching of media list
+
+```
 async Task<InstaMediaList> GetMediaList(PaginationParameters parameters)
 {
 	var mediaList = new InstaMediaList();
@@ -160,7 +163,7 @@ async Task<InstaMediaList> GetMediaList(PaginationParameters parameters)
 		delay = TimeSpan.FromMinutes(3);
 	while (needRetry)
 	{
-		Console.WriteLine($"Not able to load full list of followers, retry in {delay.TotalSeconds} seconds");
+		Console.WriteLine($"Not able to load full list of media, retry in {delay.TotalSeconds} seconds");
 		return await GetMediaList(PaginationParameters.MaxPagesToLoad(int.MaxValue).StartFromId(nextId));
 	}
 	return mediaList;
