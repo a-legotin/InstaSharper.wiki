@@ -118,33 +118,36 @@ There is no direct solutions for that, but you can workaround it by using follow
 
 ```c#
 
-var followers = new InstaUserShortList();
-var result = await _instaApi.GetUserFollowersAsync(user.Value.UserName, PaginationParameters.Empty);
-bool needRetry = !result.Succeeded;
-followers.AddRange(result.Value);
-var nextId = result.Value.NextId;
-var delay = TimeSpan.FromSeconds(10);
-if (result.Info.ResponseType == ResponseType.RequestsLimit)
-{
-	delay = TimeSpan.FromMinutes(5);
-}
+var user = await _instaApi.GetUserAsync("aeroflot");
+var info = await _instaApi.GetUserInfoByIdAsync(user.Value.Pk);
 
-while (needRetry)
+async Task<List<InstaUserShort>> GetFollowersList(PaginationParameters parameters, List<InstaUserShort> followers)
 {
+	if(followers == null)
+		followers = new List<InstaUserShort>();
+	// load more followers
+	Console.WriteLine($"Loaded so far: {followers.Count}, loading more");
+	var result = await _instaApi.GetUserFollowersAsync(user.Value.UserName, parameters);
+
+	// merge results
+	if (result.Value != null)
+		followers = result.Value.Union(followers).ToList();
+	if (result.Succeeded)
+		return followers;
+
+	// prepare nex id
+	var nextId = result.Value?.NextId ?? parameters.NextId;
+
+	// setup some delay
+	var delay = TimeSpan.FromSeconds(new Random(DateTime.Now.Millisecond).Next(60, 120));
+	if (result.Info.ResponseType == ResponseType.RequestsLimit)
+		delay = TimeSpan.FromSeconds(new Random(DateTime.Now.Millisecond).Next(120, 360));
 	Console.WriteLine($"Not able to load full list of followers, retry in {delay.TotalSeconds} seconds");
 	await Task.Delay(delay);
-	var newFollowers = await _instaApi.GetUserFollowersAsync(user.Value.UserName, PaginationParameters.MaxPagesToLoad(int.MaxValue).StartFromId(nextId));
-	needRetry = !newFollowers.Succeeded;
-	delay = TimeSpan.FromSeconds(10);
-	if (newFollowers.Info.ResponseType == ResponseType.RequestsLimit)
-		delay = TimeSpan.FromMinutes(5);
-        if (newFollowers.Value != null)
-        {
-           followers.AddRange(newFollowers.Value);
-           if (!string.IsNullOrEmpty(newFollowers.Value.NextId))
-                nextId = newFollowers.Value.NextId;
-        }
+	return await GetFollowersList(parameters.StartFromId(nextId), followers);
 }
+
+var followersList = await GetFollowersList(PaginationParameters.Empty, null);
 ```
 
 similar recursive approaching of media list
