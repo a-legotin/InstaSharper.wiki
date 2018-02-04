@@ -102,7 +102,7 @@ var followers = await apiInstance.GetUserFollowersAsync("username", PaginationPa
 Console.WriteLine($"Next id will be: '{followers.Value.NextId}'");
 ```
 
-#### How to get followers/following/media count fir the user?
+#### How to get followers/following/media count for the user?
 
 ```c#
 
@@ -173,4 +173,13 @@ async Task<InstaMediaList> GetMediaList(PaginationParameters parameters)
 }
 
 var media = await GetMediaList(PaginationParameters.Empty);
+```
+
+#### How to search for the specific follower or following?
+
+```c#
+
+var followers = await _instaApi..GetUserFollowersAsync("username", PaginationParameters.MaxPagesToLoad(5), "searchQuery");
+var following = await _instaApi..GetUserFollowingAsync("username", PaginationParameters.MaxPagesToLoad(5), "searchQuery");
+
 ```
