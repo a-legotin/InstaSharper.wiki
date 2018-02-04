@@ -25,7 +25,7 @@ If you get "user must be authenticated" exception - perform Login() action so th
 
 ### how can I set up proxy?
 
-[Check this out](https://github.com/a-legotin/InstaSharper/wiki#set-up-proxy)
+[Check this out](https://github.com/a-legotin/InstaSharper/wiki/How-to-use-library-features#set-up-proxy)
 
 ### what is IResult<T> and why do you have to use it
 
