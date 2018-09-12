@@ -7,9 +7,9 @@
 - [I have no idea how to get into this project?](#where-to-find-samples)
 - [Where I can get latest version of library?](#versions-of-that-library)
 
-### checkpoint required
+### checkpoint, challenge, feedback required
 
-If you get `checkpoint_required` - means this IG services detected unusual activity from your account and don't trust
+If you get `checkpoint_required` and others - means this IG services detected unusual activity from your account and don't trust
 that you are Owner of account. You need to prove that.
 Try to do:
 1. Login to IG website and pass checkpoint.
